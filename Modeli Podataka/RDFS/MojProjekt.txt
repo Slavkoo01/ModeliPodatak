@@ -1,0 +1,287 @@
+Profile: 
+* members of Package_Common
+	 #Document
+		 type = http://www.w3.org/2000/01/rdf-schema#Class
+		 label = Document
+		 subClassOf = #IdentifiedObject
+		 belongsToCategory = #Package_Common
+		 has Properties : 
+			Document.createdDateTime
+				 label = createdDateTime
+				 dataType = http://www.w3.org/2001/XMLSchema#dateTime
+				 range = 
+				 multiplicity = M:0..1
+				 has Stereotypes : 
+					attribute
+
+			Document.docStatus
+				 label = docStatus
+				 dataType = 
+				 range = #Status
+				 multiplicity = M:0..1
+				 has Stereotypes : 
+					attribute
+
+			Document.electronicAddress
+				 label = electronicAddress
+				 dataType = 
+				 range = #ElectronicAddress
+				 multiplicity = M:0..1
+				 has Stereotypes : 
+					attribute
+
+			Document.lastModifiedDateTime
+				 label = lastModifiedDateTime
+				 dataType = http://www.w3.org/2001/XMLSchema#dateTime
+				 range = 
+				 multiplicity = M:0..1
+				 has Stereotypes : 
+					attribute
+
+			Document.revisionNumber
+				 label = revisionNumber
+				 dataType = http://www.w3.org/2001/XMLSchema#string
+				 range = 
+				 multiplicity = M:0..1
+				 has Stereotypes : 
+					attribute
+
+			Document.status
+				 label = status
+				 dataType = 
+				 range = #Status
+				 multiplicity = M:0..1
+				 has Stereotypes : 
+					attribute
+
+			Document.subject
+				 label = subject
+				 dataType = http://www.w3.org/2001/XMLSchema#string
+				 range = 
+				 multiplicity = M:0..1
+				 has Stereotypes : 
+					attribute
+
+			Document.title
+				 label = title
+				 dataType = http://www.w3.org/2001/XMLSchema#string
+				 range = 
+				 multiplicity = M:0..1
+				 has Stereotypes : 
+					attribute
+
+			Document.type
+				 label = type
+				 dataType = http://www.w3.org/2001/XMLSchema#string
+				 range = 
+				 multiplicity = M:0..1
+				 has Stereotypes : 
+					attribute
+
+	 #ElectronicAddress
+		 type = http://www.w3.org/2000/01/rdf-schema#Class
+		 label = ElectronicAddress
+		 subClassOf = 
+		 belongsToCategory = #Package_Common
+	 #Status
+		 type = http://www.w3.org/2000/01/rdf-schema#Class
+		 label = Status
+		 subClassOf = 
+		 belongsToCategory = #Package_Common
+* members of Package_Domain
+	 #DateTimeInterval
+		 type = http://www.w3.org/2000/01/rdf-schema#Class
+		 label = DateTimeInterval
+		 subClassOf = 
+		 belongsToCategory = #Package_Domain
+* members of Package_IEC61968
+* members of Package_IEC61970
+* members of Package_IEC62325
+* members of Package_IES_Projects
+	 #IdentifiedObject
+		 type = http://www.w3.org/2000/01/rdf-schema#Class
+		 label = IdentifiedObject
+		 subClassOf = 
+		 belongsToCategory = #Package_IES_Projects
+		 has Properties : 
+			IdentifiedObject.aliasName
+				 label = aliasName
+				 dataType = http://www.w3.org/2001/XMLSchema#string
+				 range = 
+				 multiplicity = M:0..1
+				 has Stereotypes : 
+					attribute
+
+			IdentifiedObject.mRID
+				 label = mRID
+				 dataType = http://www.w3.org/2001/XMLSchema#string
+				 range = 
+				 multiplicity = M:0..1
+				 has Stereotypes : 
+					attribute
+
+			IdentifiedObject.name
+				 label = name
+				 dataType = http://www.w3.org/2001/XMLSchema#string
+				 range = 
+				 multiplicity = M:0..1
+				 has Stereotypes : 
+					attribute
+
+	 #MarketDocument
+		 type = http://www.w3.org/2000/01/rdf-schema#Class
+		 label = MarketDocument
+		 subClassOf = #Document
+		 belongsToCategory = #Package_IES_Projects
+		 has Properties : 
+			MarketDocument.TimeSeries
+				 label = TimeSeries
+				 dataType = 
+				 range = #TimeSeries
+				 multiplicity = M:0..n
+
+	 #Process
+		 type = http://www.w3.org/2000/01/rdf-schema#Class
+		 label = Process
+		 subClassOf = #IdentifiedObject
+		 belongsToCategory = #Package_IES_Projects
+		 has Properties : 
+			Process.classificationType
+				 label = classificationType
+				 dataType = http://www.w3.org/2001/XMLSchema#string
+				 range = 
+				 multiplicity = M:0..1
+				 has Stereotypes : 
+					attribute
+
+			Process.processType
+				 label = processType
+				 dataType = http://www.w3.org/2001/XMLSchema#string
+				 range = 
+				 multiplicity = M:0..1
+				 has Stereotypes : 
+					attribute
+
+* members of Package_MarketManagement
+	 #MeasurementPoint
+		 type = http://www.w3.org/2000/01/rdf-schema#Class
+		 label = MeasurementPoint
+		 subClassOf = #IdentifiedObject
+		 belongsToCategory = #Package_MarketManagement
+	 #Period
+		 type = http://www.w3.org/2000/01/rdf-schema#Class
+		 label = Period
+		 subClassOf = #IdentifiedObject
+		 belongsToCategory = #Package_MarketManagement
+		 has Properties : 
+			Period.Point
+				 label = Point
+				 dataType = 
+				 range = #Point
+				 multiplicity = M:1
+				 has Stereotypes : 
+					byreference
+
+			Period.resolution
+				 label = resolution
+				 dataType = http://www.w3.org/2001/XMLSchema#duration
+				 range = 
+				 multiplicity = M:0..1
+				 has Stereotypes : 
+					attribute
+
+			Period.timeInterval
+				 label = timeInterval
+				 dataType = 
+				 range = #DateTimeInterval
+				 multiplicity = M:0..1
+				 has Stereotypes : 
+					attribute
+
+			Period.TimeSeries
+				 label = TimeSeries
+				 dataType = 
+				 range = #TimeSeries
+				 multiplicity = M:0..n
+
+	 #Point
+		 type = http://www.w3.org/2000/01/rdf-schema#Class
+		 label = Point
+		 subClassOf = #IdentifiedObject
+		 belongsToCategory = #Package_MarketManagement
+		 has Properties : 
+			Point.bidQuantity
+				 label = bidQuantity
+				 dataType = http://www.w3.org/2001/XMLSchema#decimal
+				 range = 
+				 multiplicity = M:0..1
+				 has Stereotypes : 
+					attribute
+
+			Point.Period
+				 label = Period
+				 dataType = 
+				 range = #Period
+				 multiplicity = M:0..1
+
+			Point.position
+				 label = position
+				 dataType = http://www.w3.org/2001/XMLSchema#integer
+				 range = 
+				 multiplicity = M:0..1
+				 has Stereotypes : 
+					attribute
+
+			Point.quantity
+				 label = quantity
+				 dataType = http://www.w3.org/2001/XMLSchema#decimal
+				 range = 
+				 multiplicity = M:0..1
+				 has Stereotypes : 
+					attribute
+
+	 #TimeSeries
+		 type = http://www.w3.org/2000/01/rdf-schema#Class
+		 label = TimeSeries
+		 subClassOf = #IdentifiedObject
+		 belongsToCategory = #Package_MarketManagement
+		 has Properties : 
+			TimeSeries.MarketDocument
+				 label = MarketDocument
+				 dataType = 
+				 range = #MarketDocument
+				 multiplicity = M:0..1
+
+			TimeSeries.objectAggregation
+				 label = objectAggregation
+				 dataType = http://www.w3.org/2001/XMLSchema#string
+				 range = 
+				 multiplicity = M:0..1
+				 has Stereotypes : 
+					attribute
+
+			TimeSeries.Period
+				 label = Period
+				 dataType = 
+				 range = #Period
+				 multiplicity = M:0..1
+
+			TimeSeries.product
+				 label = product
+				 dataType = http://www.w3.org/2001/XMLSchema#string
+				 range = 
+				 multiplicity = M:0..1
+				 has Stereotypes : 
+					attribute
+
+			TimeSeries.version
+				 label = version
+				 dataType = http://www.w3.org/2001/XMLSchema#string
+				 range = 
+				 multiplicity = M:0..1
+				 has Stereotypes : 
+					attribute
+
+* members of Package_TC57CIM
+* members of Package_Core
+
